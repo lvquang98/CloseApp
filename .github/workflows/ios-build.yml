@@ -1,0 +1,38 @@
+# Biên dịch kiểm tra trên máy Mac của GitHub (không ký, không cần tài khoản Apple).
+# Muốn cài lên iPhone vẫn cần tài khoản Apple Developer trả phí để ký app.
+name: iOS build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  core-tests:
+    runs-on: ubuntu-latest
+    container: swift:5.10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit test TimeLimitCore
+        run: swift test --package-path Packages/TimeLimitCore
+
+  ios-build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cài XcodeGen
+        run: brew install xcodegen
+      - name: Sinh dự án
+        run: xcodegen generate
+      - name: Build (không ký)
+        run: |
+          set -o pipefail
+          xcodebuild -project TimeLimit.xcodeproj -scheme TimeLimit \
+            -destination 'generic/platform=iOS' -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 200
+      - name: Kiểm tra Monitor extension không dùng SwiftUI
+        run: |
+          if grep -h "^import" MonitorExtension/*.swift Shared/AppGroup.swift Shared/TokenCodec.swift Shared/Enforcer.swift | grep -q SwiftUI; then
+            echo "Monitor extension không được import SwiftUI"; exit 1
+          fi

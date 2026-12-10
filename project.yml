@@ -1,0 +1,122 @@
+# XcodeGen: chạy `xcodegen generate` để sinh TimeLimit.xcodeproj.
+# Đổi DEVELOPMENT_TEAM và các bundle id theo tài khoản Apple Developer của bạn.
+name: TimeLimit
+options:
+  bundleIdPrefix: com.apptimelimit
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+packages:
+  TimeLimitCore:
+    path: Packages/TimeLimitCore
+targets:
+  TimeLimit:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+    dependencies:
+      - package: TimeLimitCore
+      - target: TimeLimitMonitor
+      - target: TimeLimitShield
+      - target: TimeLimitReport
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Time Limit
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    entitlements:
+      path: App/TimeLimit.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.apptimelimit.shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.apptimelimit.ios
+
+  TimeLimitMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - MonitorExtension
+      - Shared/AppGroup.swift
+      - Shared/TokenCodec.swift
+      - Shared/Enforcer.swift
+    dependencies:
+      - package: TimeLimitCore
+    info:
+      path: MonitorExtension/Info.plist
+      properties:
+        CFBundleDisplayName: TimeLimitMonitor
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).DeviceActivityMonitorExtension
+    entitlements:
+      path: MonitorExtension/TimeLimitMonitor.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.apptimelimit.shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.apptimelimit.ios.monitor
+
+  TimeLimitShield:
+    type: app-extension
+    platform: iOS
+    sources:
+      - ShieldConfigExtension
+      - Shared/AppGroup.swift
+      - Shared/TokenCodec.swift
+    dependencies:
+      - package: TimeLimitCore
+    info:
+      path: ShieldConfigExtension/Info.plist
+      properties:
+        CFBundleDisplayName: TimeLimitShield
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldConfigurationExtension
+    entitlements:
+      path: ShieldConfigExtension/TimeLimitShield.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.apptimelimit.shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.apptimelimit.ios.shield
+
+  TimeLimitReport:
+    type: app-extension
+    platform: iOS
+    sources:
+      - ReportExtension
+      - Shared/AppGroup.swift
+      - Shared/TokenCodec.swift
+      - Shared/Theme.swift
+    dependencies:
+      - package: TimeLimitCore
+    info:
+      path: ReportExtension/Info.plist
+      properties:
+        CFBundleDisplayName: TimeLimitReport
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivityui.report-extension
+    entitlements:
+      path: ReportExtension/TimeLimitReport.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.com.apptimelimit.shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.apptimelimit.ios.report

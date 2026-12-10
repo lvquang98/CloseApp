@@ -1,0 +1,237 @@
+<title>Giới hạn app miễn phí</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, hướng dẫn cài đặt làm theo từng bước
+   IDEA một tấm phiếu cài đặt: mỗi bước là một ô tick, đi từ trên xuống
+   PICTURE chiếc iPhone tối kiểu mẫu B đang hiện màn "Đã hết giới hạn"
+   COLOUR nền đêm #0E0F11 cho dải đầu, cam #F5A524 dẫn, giấy trắng bên dưới
+   TYPE Be Vietnam Pro 700 tiêu đề + Be Vietnam Pro 400 thân
+   LAYOUT laptop: tiêu đề + tiến độ trái, điện thoại phải; phone: tiêu đề, điện thoại, các bước */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f11);--ink:light-dark(#15171a,#f2f3f4);--sub:light-dark(#555b63,#a0a6ad);--line:light-dark(#e4e6e9,#2a2d31);--card:light-dark(#f6f6f4,#1a1c1f);--acc:#f5a524;--accInk:light-dark(#8a5300,#f5a524);--warn:light-dark(#b3261e,#ff9b7a);--warnBg:light-dark(#fdecea,#2a1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:#0e0f11;color:#f2f3f4;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px))}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+.lead{color:#c9cdd2;font-size:17px;max-width:34em;margin:0 0 22px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.fact{background:#1a1c1f;border-radius:14px;padding:12px 14px}
+.fact b{display:block;font-size:22px;color:#fff}
+.fact span{font-size:13px;color:#a0a6ad}
+.prog{background:#1a1c1f;border-radius:14px;padding:14px 16px}
+.prog-top{display:flex;justify-content:space-between;font-size:14px;color:#c9cdd2;margin-bottom:8px}
+.bar{height:8px;background:#2e3136;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:4px;transition:width .3s}
+.phone{justify-self:center;width:min(280px,100%);aspect-ratio:9/19;border:10px solid #2c2e33;border-radius:44px;background:#0b0c0e;position:relative;padding:54px 22px 26px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:12px;background:#000}
+.phone .glass{width:70px;height:70px;border-radius:18px;background:#2a2418;display:grid;place-items:center;margin-top:28%}
+.phone h3{font-size:19px;margin:18px 0 6px;color:#fff}
+.phone p{font-size:13px;color:#a0a6ad;margin:0;line-height:1.45}
+.phone .pbtn{margin-top:auto;width:100%;border-radius:12px;background:#f5a524;color:#1a1200;font-weight:600;font-size:14px;padding:11px}
+.phone .plink{width:100%;font-size:13px;color:#f5a524;padding:10px 0 0}
+.phone .lock{display:inline-flex;gap:4px;align-items:center}
+main .wrap{max-width:760px}
+.intro{color:var(--sub);margin:0 0 8px}
+.step{border-top:1px solid var(--line);padding-block:28px}
+.step-h{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:40px;height:40px;border-radius:20px;background:var(--card);display:grid;place-items:center;font-weight:700}
+.step.done .num{background:var(--acc);color:#1a1200}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:6px 0 4px}
+.why{color:var(--sub);margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:10px;padding:2px 10px;margin-left:6px;vertical-align:3px;background:var(--card);color:var(--sub)}
+ol{margin:16px 0 0;padding-left:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;position:relative;padding:8px 0 8px 40px}
+ol li::before{content:counter(s);position:absolute;left:6px;top:9px;width:24px;height:24px;border-radius:12px;border:1.5px solid var(--line);font-size:13px;font-weight:600;display:grid;place-items:center;color:var(--sub)}
+.ui{font-weight:600}
+.en{color:var(--sub);font-size:14px}
+.path{display:inline;background:var(--card);border-radius:6px;padding:1px 7px;font-weight:500;overflow-wrap:anywhere}
+.note{background:var(--card);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:15px}
+.note.warn{background:var(--warnBg);color:var(--ink)}
+.note.warn b{color:var(--warn)}
+.check{display:flex;align-items:center;gap:10px;margin-top:16px;min-height:44px;font-weight:600;cursor:pointer;user-select:none}
+.check input{width:22px;height:22px;accent-color:#f5a524;margin:0}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--sub);font-size:14px}
+td.y{color:var(--accInk);font-weight:600;white-space:nowrap}
+td.n{color:var(--warn);font-weight:600;white-space:nowrap}
+.foot{color:var(--sub);font-size:14px;border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+.reset{background:none;border:1px solid var(--line);color:var(--sub);border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phone{width:min(230px,70vw);order:2}.hero-text{order:1}.prog{order:3}}
+@media(max-width:600px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.fact b{font-size:18px}table{font-size:13px}th,td{padding:8px 4px}h2{font-size:21px}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>Giới hạn app miễn phí trên iPhone</h1>
+      <p class="lead">Dùng những gì có sẵn trong máy: Thời gian sử dụng để đếm giờ và chặn, tính năng ẩn app của iOS 18, và Phím tắt để hỏi lại trước khi mở. Không cài thêm gì, không tốn tiền.</p>
+      <div class="facts">
+        <div class="fact"><b>0 đ</b><span>chi phí</span></div>
+        <div class="fact"><b>~15 phút</b><span>cài lần đầu</span></div>
+        <div class="fact"><b>iOS 18</b><span>để ẩn app</span></div>
+      </div>
+      <div class="prog" aria-live="polite">
+        <div class="prog-top"><span>Tiến độ của bạn</span><span id="progText">0 / 5 bước</span></div>
+        <div class="bar"><i id="progBar"></i></div>
+      </div>
+    </div>
+    <div class="phone" role="img" aria-label="Màn hình iPhone khi hết giới hạn thời gian của TikTok">
+      <div class="glass"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f5a524" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2c0 5 10 6 10 10S7 17 7 22M17 2c0 5-10 6-10 10s10 5 10 10"/></svg></div>
+      <h3>Đã hết giới hạn</h3>
+      <p>Bạn đã dùng đủ 1 giờ<br>cho TikTok hôm nay.</p>
+      <div class="pbtn">OK</div>
+      <div class="plink"><span class="lock"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Xin thêm thời gian</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <p class="intro">Làm lần lượt trên iPhone. Tên mục có thể hơi khác tuỳ phiên bản iOS; chữ tiếng Anh trong ngoặc là tên khi máy để tiếng Anh. Không thấy mục nào thì gõ tên đó vào ô tìm kiếm trên cùng của Cài đặt.</p>
+
+    <section class="step" data-step="1">
+      <div class="step-h"><div class="num">1</div><div>
+        <h2>Bật Thời gian sử dụng</h2>
+        <p class="why">Đây là bộ đếm giờ của iPhone. Nó chạy sẵn trong hệ thống nên gần như không tốn pin.</p>
+      </div></div>
+      <ol>
+        <li>Mở <span class="ui">Cài đặt</span> › <span class="path">Thời gian sử dụng</span> <span class="en">(Screen Time)</span>.</li>
+        <li>Nếu đang tắt: bấm <span class="ui">Bật Thời gian sử dụng</span>, rồi chọn <span class="ui">Đây là iPhone của tôi</span> <span class="en">(This is My iPhone)</span>.</li>
+      </ol>
+      <label class="check"><input type="checkbox" id="s1"> Đã xong bước 1</label>
+    </section>
+
+    <section class="step" data-step="2">
+      <div class="step-h"><div class="num">2</div><div>
+        <h2>Đặt giờ riêng cho từng app</h2>
+        <p class="why">Mỗi app một giới hạn. Còn 5 phút máy tự báo, hết giờ thì chặn, 00:00 tự mở lại.</p>
+      </div></div>
+      <ol>
+        <li>Trong Thời gian sử dụng, chọn <span class="path">Giới hạn ứng dụng</span> <span class="en">(App Limits)</span> › <span class="ui">Thêm giới hạn</span> <span class="en">(Add Limit)</span>.</li>
+        <li>Mở nhóm có app cần giới hạn (ví dụ <span class="ui">Mạng xã hội</span>) và tick <b>một</b> app, ví dụ TikTok. Bấm <span class="ui">Tiếp</span> <span class="en">(Next)</span>.</li>
+        <li>Kéo chọn số giờ, số phút mỗi ngày, ví dụ 1 giờ.</li>
+        <li>Bật <span class="ui">Chặn khi hết giới hạn</span> <span class="en">(Block at End of Limit)</span>, rồi bấm <span class="ui">Thêm</span> <span class="en">(Add)</span>.</li>
+        <li>Lặp lại từ bước 1 cho từng app khác (Facebook, YouTube…) để mỗi app có số phút riêng.</li>
+      </ol>
+      <div class="note">Gợi ý: đừng giới hạn app gọi điện, nhắn tin cần thiết. Bấm vào một giới hạn đã tạo để sửa số phút hoặc chọn <span class="ui">Tuỳ chỉnh ngày</span> nếu cuối tuần muốn khác.</div>
+      <label class="check"><input type="checkbox" id="s2"> Đã xong bước 2</label>
+    </section>
+
+    <section class="step" data-step="3">
+      <div class="step-h"><div class="num">3</div><div>
+        <h2>Khoá bằng mật mã</h2>
+        <p class="why">Bước quan trọng nhất. Không có mật mã thì màn chặn có nút bỏ qua, bấm một cái là dùng tiếp.</p>
+      </div></div>
+      <ol>
+        <li>Trong Thời gian sử dụng, kéo xuống chọn <span class="path">Khoá cài đặt Thời gian sử dụng</span> <span class="en">(Lock Screen Time Settings)</span>. Máy iOS cũ hơn ghi là <span class="ui">Dùng mật mã Thời gian sử dụng</span>.</li>
+        <li>Nhập 4 số <b>khác</b> mật khẩu mở máy.</li>
+        <li>Nhờ người thân nhập hộ, hoặc ghi ra giấy rồi cất đi, để bạn không nhớ sẵn.</li>
+      </ol>
+      <div class="note">Sau bước này, khi hết giờ chỉ còn nút <span class="ui">Xin thêm thời gian</span>, và nút đó đòi mật mã.</div>
+      <label class="check"><input type="checkbox" id="s3"> Đã xong bước 3</label>
+    </section>
+
+    <section class="step" data-step="4">
+      <div class="step-h"><div class="num">4</div><div>
+        <h2>Ẩn app khỏi màn hình chính <span class="tag">iOS 18</span></h2>
+        <p class="why">Ra khỏi tầm mắt thì bớt mở theo thói quen. Muốn mở phải tự tìm và quét Face ID.</p>
+      </div></div>
+      <ol>
+        <li>Kiểm tra phiên bản: <span class="path">Cài đặt › Cài đặt chung › Giới thiệu</span>. Cần iOS 18 trở lên.</li>
+        <li>Ở màn hình chính, nhấn giữ icon app, ví dụ TikTok.</li>
+        <li>Chọn <span class="ui">Yêu cầu Face ID</span> <span class="en">(Require Face ID)</span> › <span class="ui">Ẩn và yêu cầu Face ID</span> <span class="en">(Hide and Require Face ID)</span>, rồi xác nhận.</li>
+        <li>Tìm lại: vuốt sang trái tới hết để vào Thư viện ứng dụng, kéo xuống cuối, mở thư mục <span class="ui">Bị ẩn</span> <span class="en">(Hidden)</span>.</li>
+      </ol>
+      <div class="note warn"><b>Lưu ý:</b> app bị ẩn không hiện thông báo và cuộc gọi đến. Đừng ẩn Zalo, Messenger hay app ngân hàng nếu bạn cần nhận tin.</div>
+      <div class="note">App bị ẩn vẫn bị Thời gian sử dụng đếm giờ và chặn như bình thường. iPhone không tự ẩn app khi hết giờ được; bạn ẩn một lần và để ẩn luôn.</div>
+      <label class="check"><input type="checkbox" id="s4"> Đã xong bước 4</label>
+    </section>
+
+    <section class="step" data-step="5">
+      <div class="step-h"><div class="num">5</div><div>
+        <h2>Hỏi lại trước khi mở <span class="tag">Tuỳ chọn</span></h2>
+        <p class="why">Mỗi lần mở TikTok, máy hỏi bạn mở để làm gì. Chọn thoát thì về màn hình chính ngay.</p>
+      </div></div>
+      <ol>
+        <li>Mở app <span class="ui">Phím tắt</span> <span class="en">(Shortcuts)</span> › tab <span class="ui">Tự động hoá</span> <span class="en">(Automation)</span> › bấm <span class="ui">+</span> hoặc <span class="ui">Tự động hoá mới</span>.</li>
+        <li>Chọn <span class="ui">Ứng dụng</span> <span class="en">(App)</span> › <span class="ui">Chọn</span> › tick TikTok (có thể tick nhiều app) › <span class="ui">Xong</span>.</li>
+        <li>Chỉ tick <span class="ui">Được mở</span> <span class="en">(Is Opened)</span>, chọn <span class="ui">Chạy ngay lập tức</span> <span class="en">(Run Immediately)</span>, tắt <span class="ui">Thông báo khi chạy</span>. Bấm <span class="ui">Tiếp</span>.</li>
+        <li>Chọn <span class="ui">Tự động hoá trống mới</span> <span class="en">(New Blank Automation)</span>.</li>
+        <li>Thêm tác vụ <span class="ui">Chọn từ menu</span> <span class="en">(Choose from Menu)</span>. Sửa lời nhắc thành <b>Bạn mở app này để làm gì?</b>, sửa hai mục thành <b>Xem một chút</b> và <b>Thôi, thoát ra</b>.</li>
+        <li>Thêm tác vụ <span class="ui">Đi tới Màn hình chính</span> <span class="en">(Go to Home Screen)</span> và kéo nó vào ngay dưới dòng <b>Thôi, thoát ra</b>. Để trống mục <b>Xem một chút</b>.</li>
+        <li>Bấm <span class="ui">Xong</span>. Mở TikTok để thử: menu hiện ra, chọn <b>Thôi, thoát ra</b> là về màn hình chính.</li>
+      </ol>
+      <label class="check"><input type="checkbox" id="s5"> Đã xong bước 5</label>
+    </section>
+
+    <section class="step">
+      <h2>Thử xem đã chạy chưa</h2>
+      <ol>
+        <li>Tạm sửa giới hạn của một app thành <b>1 phút</b>.</li>
+        <li>Mở app đó, dùng hơn 1 phút: màn <span class="ui">Đã hết giới hạn</span> hiện ra.</li>
+        <li>Bấm <span class="ui">Xin thêm thời gian</span>: máy phải hỏi mật mã. Nếu không hỏi, xem lại bước 3.</li>
+        <li>Sửa lại số phút như cũ.</li>
+      </ol>
+    </section>
+
+    <section class="step">
+      <h2>Bản miễn phí làm được gì</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Bạn muốn</th><th>Miễn phí</th><th>App riêng (99 USD/năm)</th></tr></thead>
+        <tbody>
+          <tr><td>Giờ riêng cho từng app</td><td class="y">Có</td><td class="y">Có</td></tr>
+          <tr><td>Báo trước khi hết giờ</td><td class="y">5 phút</td><td class="y">5 và 1 phút</td></tr>
+          <tr><td>Hết giờ thì chặn</td><td class="y">Có, cần mật mã</td><td class="y">Có</td></tr>
+          <tr><td>00:00 tự mở lại</td><td class="y">Có</td><td class="y">Có</td></tr>
+          <tr><td>Ẩn app</td><td>Bằng tay, ẩn luôn</td><td class="y">Tự ẩn khi hết giờ</td></tr>
+          <tr><td>Giao diện mẫu B</td><td class="n">Không</td><td class="y">Có</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <div class="foot">
+      <p>Khi có kinh phí, app riêng đã có sẵn thiết kế, spec và kế hoạch trong thư mục <span class="path">D:\Ai\App\AppTimeLimit</span>.</p>
+      <button class="reset" id="reset" type="button">Bỏ tick tất cả</button>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+  const KEY = 'tl-free-steps';
+  const boxes = [1,2,3,4,5].map(n => document.getElementById('s' + n));
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const render = () => {
+    let done = 0;
+    boxes.forEach((b, i) => {
+      const sec = b.closest('.step');
+      sec.classList.toggle('done', b.checked);
+      if (b.checked) done++;
+    });
+    document.getElementById('progText').textContent = done + ' / 5 bước';
+    document.getElementById('progBar').style.width = (done * 20) + '%';
+  };
+  boxes.forEach(b => {
+    b.checked = !!saved[b.id];
+    b.addEventListener('change', () => {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      render();
+    });
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    boxes.forEach(b => { b.checked = false; saved[b.id] = false; });
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    render();
+  });
+  render();
+}
+</script>
