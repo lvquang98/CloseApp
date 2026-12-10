@@ -28,6 +28,7 @@ targets:
       - package: TimeLimitCore
       - target: TimeLimitMonitor
       - target: TimeLimitShield
+      - target: TimeLimitShieldAction
       - target: TimeLimitReport
     info:
       path: App/Info.plist
@@ -120,3 +121,23 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.apptimelimit.ios.report
+
+  TimeLimitShieldAction:
+    type: app-extension
+    platform: iOS
+    sources:
+      - ShieldActionExtension
+    info:
+      path: ShieldActionExtension/Info.plist
+      properties:
+        CFBundleDisplayName: TimeLimitShieldAction
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldActionExtension
+    entitlements:
+      path: ShieldActionExtension/TimeLimitShieldAction.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.apptimelimit.ios.shieldaction

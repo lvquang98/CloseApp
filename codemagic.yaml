@@ -1,0 +1,38 @@
+# Build có ký để cài lên iPhone thật (cần tài khoản Apple Developer trả phí).
+# Trước khi chạy:
+#  1. Codemagic › Team settings › Integrations › Developer Portal: thêm khoá App Store Connect API, đặt tên "asc".
+#  2. Đổi bundle id / App Group trong project.yml và Shared/AppGroup.swift nếu cần, rồi tạo App ID
+#     cho app + 4 extension trên developer.apple.com (bật Family Controls, App Groups).
+#  3. Thêm UDID iPhone vào Devices trên developer.apple.com.
+workflows:
+  ios-development:
+    name: iOS development (cài lên iPhone)
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: asc
+    environment:
+      ios_signing:
+        distribution_type: development
+        bundle_identifier: com.apptimelimit.ios
+      xcode: latest
+    scripts:
+      - name: Unit test phần lõi
+        script: swift test --package-path Packages/TimeLimitCore
+      - name: Sinh dự án
+        script: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Tải hồ sơ ký cho app và các extension
+        script: |
+          for id in com.apptimelimit.ios com.apptimelimit.ios.monitor com.apptimelimit.ios.shield \
+                    com.apptimelimit.ios.shieldaction com.apptimelimit.ios.report; do
+            app-store-connect fetch-signing-files "$id" --type IOS_APP_DEVELOPMENT --create
+          done
+          keychain initialize
+          keychain add-certificates
+          xcode-project use-profiles
+      - name: Build .ipa
+        script: xcode-project build-ipa --project TimeLimit.xcodeproj --scheme TimeLimit
+    artifacts:
+      - build/ios/ipa/*.ipa
