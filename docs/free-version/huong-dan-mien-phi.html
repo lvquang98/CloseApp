@@ -74,11 +74,11 @@ td.n{color:var(--warn);font-weight:600;white-space:nowrap}
       <p class="lead">Dùng những gì có sẵn trong máy: Thời gian sử dụng để đếm giờ và chặn, tính năng ẩn app của iOS 18, và Phím tắt để hỏi lại trước khi mở. Không cài thêm gì, không tốn tiền.</p>
       <div class="facts">
         <div class="fact"><b>0 đ</b><span>chi phí</span></div>
-        <div class="fact"><b>~15 phút</b><span>cài lần đầu</span></div>
+        <div class="fact"><b>~30 phút</b><span>cài đủ 6 bước</span></div>
         <div class="fact"><b>iOS 18</b><span>để ẩn app</span></div>
       </div>
       <div class="prog" aria-live="polite">
-        <div class="prog-top"><span>Tiến độ của bạn</span><span id="progText">0 / 5 bước</span></div>
+        <div class="prog-top"><span>Tiến độ của bạn</span><span id="progText">0 / 6 bước</span></div>
         <div class="bar"><i id="progBar"></i></div>
       </div>
     </div>
@@ -171,6 +171,43 @@ td.n{color:var(--warn);font-weight:600;white-space:nowrap}
       <label class="check"><input type="checkbox" id="s5"> Đã xong bước 5</label>
     </section>
 
+    <section class="step" data-step="6">
+      <div class="step-h"><div class="num">6</div><div>
+        <h2>Tự đếm phút, hết giờ thì đá ra <span class="tag">Tuỳ chọn</span></h2>
+        <p class="why">Hai Phím tắt ghi lại số phút bạn dùng mỗi ngày. Khi đã đủ, mở lại app là về màn hình chính ngay, không có nút bỏ qua, không cần mật mã.</p>
+      </div></div>
+      <div class="note">Ví dụ cho TikTok, giới hạn <b>60 phút</b>. Làm lại cho app khác thì đổi chữ <b>tiktok</b> trong tên tệp và số <b>60</b>. Số phút được lưu trong tệp nhỏ ở iCloud Drive › Phím tắt, mỗi ngày một tệp riêng nên sang ngày mới tự đếm lại từ 0.</div>
+
+      <p style="margin:20px 0 0"><b>Phím tắt A: khi mở TikTok</b></p>
+      <ol>
+        <li>Phím tắt › <span class="ui">Tự động hoá</span> › <span class="ui">+</span> › <span class="ui">Ứng dụng</span> › chọn TikTok › chỉ tick <span class="ui">Được mở</span> <span class="en">(Is Opened)</span>, chọn <span class="ui">Chạy ngay lập tức</span> › <span class="ui">Tự động hoá trống mới</span>.</li>
+        <li>Thêm <span class="ui">Định dạng ngày</span> <span class="en">(Format Date)</span>: ngày là <span class="ui">Ngày hiện tại</span>, Định dạng ngày chọn <span class="ui">Tuỳ chỉnh</span>, gõ <span class="path">yyyy-MM-dd</span>.</li>
+        <li>Thêm <span class="ui">Lấy tệp</span> <span class="en">(Get File)</span>: thư mục <span class="ui">Phím tắt</span>, đường dẫn gõ <span class="path">tl-tiktok-</span> rồi chèn biến <span class="ui">Ngày được định dạng</span>, rồi gõ <span class="path">.txt</span>. Tắt <span class="ui">Lỗi nếu không tìm thấy</span> <span class="en">(Error If Not Found)</span>.</li>
+        <li>Thêm <span class="ui">Lấy số từ đầu vào</span> <span class="en">(Get Numbers from Input)</span> với đầu vào là <span class="ui">Tệp</span>.</li>
+        <li>Thêm <span class="ui">Nếu</span> <span class="en">(If)</span>: <span class="ui">Số</span> › <span class="ui">lớn hơn hoặc bằng</span> › <b>60</b>.</li>
+        <li>Trong nhánh <b>Nếu</b>: thêm <span class="ui">Hiển thị thông báo</span> <span class="en">(Show Notification)</span> nội dung <b>Hết giờ TikTok hôm nay</b>, rồi <span class="ui">Đi tới Màn hình chính</span> <span class="en">(Go to Home Screen)</span>.</li>
+        <li>Trong nhánh <b>Nếu không</b> <span class="en">(Otherwise)</span>: thêm <span class="ui">Định dạng ngày</span> với <span class="ui">Ngày hiện tại</span>, chọn <span class="ui">ISO 8601</span>. Rồi thêm <span class="ui">Lưu tệp</span> <span class="en">(Save File)</span>: tắt <span class="ui">Hỏi nơi lưu</span>, thư mục <span class="ui">Phím tắt</span>, đường dẫn <span class="path">tl-tiktok-start.txt</span>, bật <span class="ui">Ghi đè nếu tệp tồn tại</span>.</li>
+        <li>Bấm <span class="ui">Xong</span>.</li>
+      </ol>
+
+      <p style="margin:20px 0 0"><b>Phím tắt B: khi đóng TikTok</b></p>
+      <ol>
+        <li>Tạo tự động hoá mới như trên nhưng chỉ tick <span class="ui">Được đóng</span> <span class="en">(Is Closed)</span>, chọn <span class="ui">Chạy ngay lập tức</span>.</li>
+        <li>Thêm <span class="ui">Lấy tệp</span>: thư mục <span class="ui">Phím tắt</span>, đường dẫn <span class="path">tl-tiktok-start.txt</span>, tắt <span class="ui">Lỗi nếu không tìm thấy</span>.</li>
+        <li>Thêm <span class="ui">Nếu</span>: <span class="ui">Tệp</span> › <span class="ui">có bất kỳ giá trị nào</span> <span class="en">(has any value)</span>. Mọi bước dưới đây đặt <b>bên trong</b> nhánh Nếu này; xoá nhánh Nếu không cho gọn.</li>
+        <li>Thêm <span class="ui">Lấy ngày từ đầu vào</span> <span class="en">(Get Dates from Input)</span> với đầu vào là <span class="ui">Tệp</span>.</li>
+        <li>Thêm <span class="ui">Lấy thời gian giữa các ngày</span> <span class="en">(Get Time Between Dates)</span>: từ <span class="ui">Ngày</span> tới <span class="ui">Ngày hiện tại</span>, đơn vị <span class="ui">Phút</span>. Bấm giữ kết quả, chọn <span class="ui">Đặt biến</span>, đặt tên <b>Phiên</b>.</li>
+        <li>Thêm <span class="ui">Định dạng ngày</span> với <span class="ui">Ngày hiện tại</span>, tuỳ chỉnh <span class="path">yyyy-MM-dd</span>.</li>
+        <li>Thêm <span class="ui">Lấy tệp</span>: đường dẫn <span class="path">tl-tiktok-</span> + <span class="ui">Ngày được định dạng</span> + <span class="path">.txt</span>, tắt <span class="ui">Lỗi nếu không tìm thấy</span>. Rồi thêm <span class="ui">Lấy số từ đầu vào</span> với đầu vào là <span class="ui">Tệp</span>.</li>
+        <li>Thêm <span class="ui">Nếu</span>: <span class="ui">Số</span> › <span class="ui">có bất kỳ giá trị nào</span>. Nhánh <b>Nếu</b>: <span class="ui">Tính</span> <span class="en">(Calculate)</span> <span class="ui">Số</span> + <span class="ui">Phiên</span>, rồi <span class="ui">Đặt biến</span> tên <b>Tổng</b>. Nhánh <b>Nếu không</b>: <span class="ui">Đặt biến</span> <b>Tổng</b> bằng <span class="ui">Phiên</span>.</li>
+        <li>Sau <span class="ui">Kết thúc nếu</span> bên trong: thêm <span class="ui">Văn bản</span> <span class="en">(Text)</span> chứa biến <b>Tổng</b>, rồi <span class="ui">Lưu tệp</span>: tắt <span class="ui">Hỏi nơi lưu</span>, đường dẫn <span class="path">tl-tiktok-</span> + <span class="ui">Ngày được định dạng</span> + <span class="path">.txt</span>, bật <span class="ui">Ghi đè</span>.</li>
+        <li>Cuối cùng thêm <span class="ui">Xoá tệp</span> <span class="en">(Delete Files)</span> với tệp <span class="path">tl-tiktok-start.txt</span> lấy ở bước 2, tắt <span class="ui">Xác nhận trước khi xoá</span>. Bấm <span class="ui">Xong</span>.</li>
+      </ol>
+      <div class="note">Thử: tạm đổi số <b>60</b> ở Phím tắt A thành <b>1</b>, mở TikTok hơn 1 phút rồi thoát, mở lại: máy báo "Hết giờ TikTok hôm nay" và về màn hình chính. Mở iCloud Drive › Phím tắt sẽ thấy tệp <span class="path">tl-tiktok-…txt</span> ghi số phút. Nhớ đổi lại 60.</div>
+      <div class="note warn"><b>Lưu ý:</b> Phím tắt chỉ chặn lúc <b>mở lại</b> app. Đang dùng mà hết giờ thì màn chặn của Thời gian sử dụng (bước 2) lo. Phím tắt cũng không đếm được nếu bạn tắt tự động hoá, nên hãy để bước 3 bảo vệ thêm.</div>
+      <label class="check"><input type="checkbox" id="s6"> Đã xong bước 6</label>
+    </section>
+
     <section class="step">
       <h2>Thử xem đã chạy chưa</h2>
       <ol>
@@ -189,6 +226,7 @@ td.n{color:var(--warn);font-weight:600;white-space:nowrap}
           <tr><td>Giờ riêng cho từng app</td><td class="y">Có</td><td class="y">Có</td></tr>
           <tr><td>Báo trước khi hết giờ</td><td class="y">5 phút</td><td class="y">5 và 1 phút</td></tr>
           <tr><td>Hết giờ thì chặn</td><td class="y">Có, cần mật mã</td><td class="y">Có</td></tr>
+          <tr><td>Mở lại khi hết giờ</td><td class="y">Bị đá ra (bước 6)</td><td class="y">Bị chặn</td></tr>
           <tr><td>00:00 tự mở lại</td><td class="y">Có</td><td class="y">Có</td></tr>
           <tr><td>Ẩn app</td><td>Bằng tay, ẩn luôn</td><td class="y">Tự ẩn khi hết giờ</td></tr>
           <tr><td>Giao diện mẫu B</td><td class="n">Không</td><td class="y">Có</td></tr>
@@ -206,7 +244,7 @@ td.n{color:var(--warn);font-weight:600;white-space:nowrap}
 <script>
 {
   const KEY = 'tl-free-steps';
-  const boxes = [1,2,3,4,5].map(n => document.getElementById('s' + n));
+  const boxes = [1,2,3,4,5,6].map(n => document.getElementById('s' + n));
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
   const render = () => {
@@ -216,8 +254,8 @@ td.n{color:var(--warn);font-weight:600;white-space:nowrap}
       sec.classList.toggle('done', b.checked);
       if (b.checked) done++;
     });
-    document.getElementById('progText').textContent = done + ' / 5 bước';
-    document.getElementById('progBar').style.width = (done * 20) + '%';
+    document.getElementById('progText').textContent = done + ' / ' + boxes.length + ' bước';
+    document.getElementById('progBar').style.width = Math.round(done * 100 / boxes.length) + '%';
   };
   boxes.forEach(b => {
     b.checked = !!saved[b.id];
