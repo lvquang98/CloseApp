@@ -5,7 +5,7 @@
 
 ## Biên dịch kiểm tra miễn phí (không cần Mac, không cần tài khoản Apple)
 1. Tạo repo trên GitHub (để riêng tư cũng được) và đẩy thư mục này lên.
-2. Workflow `.github/workflows/ios-build.yml` tự chạy: test phần lõi trên Linux, sinh dự án bằng XcodeGen và build không ký trên `macos-14`.
+2. Workflow `.github/workflows/ios-build.yml` tự chạy: test phần lõi trên Linux, sinh dự án bằng XcodeGen và build không ký trên `macos-latest`.
 3. Xem kết quả ở tab **Actions** của repo. Lỗi biên dịch nằm trong bước "Build (không ký)".
 
 Lưu ý: repo riêng tư có 2.000 phút Actions/tháng miễn phí, phút macOS tính gấp 10 (khoảng 200 phút macOS). Repo công khai thì không giới hạn.

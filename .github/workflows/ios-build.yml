@@ -7,19 +7,23 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   core-tests:
     runs-on: ubuntu-latest
     container: swift:5.10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Unit test TimeLimitCore
         run: swift test --package-path Packages/TimeLimitCore
 
   ios-build:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Cài XcodeGen
         run: brew install xcodegen
       - name: Sinh dự án
